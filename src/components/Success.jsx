@@ -1,3 +1,12 @@
+import "../App.css";
+
 export default function Success() {
-  return <h1>Başarıyla giriş yapıldı</h1>;
+  return (
+    <div className="container">
+      <div className="form">
+        <h1 data-cy="success-title">Giriş Başarılı</h1>
+        <p>Başarıyla giriş yaptınız.</p>
+      </div>
+    </div>
+  );
 }

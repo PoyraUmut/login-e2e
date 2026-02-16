@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { useHistory } from "react-router-dom";
 import "../App.css";
 
 export default function Login() {
+  const history = useHistory();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [terms, setTerms] = useState(false);
@@ -55,6 +58,11 @@ export default function Login() {
 
   function handleSubmit(e) {
     e.preventDefault();
+    validate(email, password, terms);
+
+    if (isFormValid) {
+      history.push("/success");
+    }
   }
 
   return (
@@ -63,6 +71,7 @@ export default function Login() {
         <h1>Login</h1>
 
         <input
+          data-cy="email-input"
           type="text"
           placeholder="Email"
           value={email}
@@ -70,6 +79,7 @@ export default function Login() {
         />
 
         <input
+          data-cy="password-input"
           type="password"
           placeholder="Password"
           value={password}
@@ -78,6 +88,7 @@ export default function Login() {
 
         <label className="checkbox">
           <input
+            data-cy="terms-checkbox"
             type="checkbox"
             checked={terms}
             onChange={handleTerms}
@@ -85,15 +96,17 @@ export default function Login() {
           Şartları kabul ediyorum
         </label>
 
-        {errors.length > 0 && (
-          <div style={{ color: "red", fontSize: "14px" }}>
-            {errors.map((err, index) => (
-              <p key={index}>{err}</p>
-            ))}
-          </div>
-        )}
+        <div data-cy="error-messages" style={{ color: "red", fontSize: "14px" }}>
+          {errors.map((err, index) => (
+            <p key={index}>{err}</p>
+          ))}
+        </div>
 
-        <button type="submit" disabled={!isFormValid}>
+        <button
+          data-cy="login-button"
+          type="submit"
+          disabled={!isFormValid}
+        >
           Login
         </button>
       </form>
